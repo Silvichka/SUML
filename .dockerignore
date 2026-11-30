@@ -1,0 +1,20 @@
+# Local environment and tooling
+.venv/
+.git/
+.gitignore
+.python-version
+.mypy_cache/
+.ruff_cache/
+
+# Python cache and build artifacts
+__pycache__/
+*.pyc
+build/
+*.egg-info/
+
+# Not needed at runtime
+*.pdf
+train_model.py
+graphify-out/
+Dockerfile
+.dockerignore

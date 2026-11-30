@@ -5,7 +5,7 @@ from predict import predict
 
 iris = load_iris()
 
-streamlit.title("Iris flower prediction")
+streamlit.title("Iris flower prediction.")
 streamlit.write("Enter the flower measurements in centimeters")
 
 sepal_length = streamlit.number_input("Sepal length", min_value=0.0, value=5.1, step=0.1)

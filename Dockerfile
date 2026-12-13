@@ -6,6 +6,7 @@ WORKDIR /app
 
 ENV UV_PYTHON_DOWNLOADS=never \
     UV_COMPILE_BYTECODE=1 \
+    PYTHONPATH="/app" \
     PATH="/app/.venv/bin:$PATH"
 
 COPY pyproject.toml uv.lock ./

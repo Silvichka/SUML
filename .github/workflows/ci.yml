@@ -25,6 +25,24 @@ jobs:
       - name: Install dependencies (app + test)
         run: uv sync --locked
 
+      - name: Start local MLflow server
+        run: |
+          nohup uv run mlflow server \
+            --host 127.0.0.1 \
+            --backend-store-uri sqlite:///mlflow.db \
+            --port 5000 > "$RUNNER_TEMP/mlflow-server.log" 2>&1 < /dev/null &
+          for attempt in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:5000/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/mlflow-server.log"
+          exit 1
+
+      - name: Train and save the selected model
+        run: uv run python train_model.py
+
       - name: Run tests
         run: uv run python -m pytest -v
 

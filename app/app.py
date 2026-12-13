@@ -1,6 +1,9 @@
+import json
+
 import streamlit
 from sklearn.datasets import load_iris
 
+from common import METADATA_PATH
 from predict import predict
 
 iris = load_iris()
@@ -17,3 +20,15 @@ if streamlit.button("Predict"):
     features = [sepal_length, sepal_width, petal_length, petal_width]
     prediction = predict(features)
     streamlit.success(f"Predicted species: {iris.target_names[prediction]}")
+
+if METADATA_PATH.exists():
+    metadata = json.loads(METADATA_PATH.read_text(encoding="utf-8"))
+    metrics = metadata.get("metrics", {})
+
+    streamlit.subheader("Model information")
+    streamlit.write(f"Project version: {metadata.get('version', 'unknown')}")
+    streamlit.write(f"Best model: {metadata.get('best_model', 'unknown')}")
+    streamlit.write(f"MLflow run ID: {metadata.get('mlflow_run_id', 'unknown')}")
+    if "accuracy" in metrics:
+        streamlit.write(f"Accuracy: {metrics['accuracy']:.3f}")
+    streamlit.markdown("[Show in MLflow UI](http://localhost:5000)")

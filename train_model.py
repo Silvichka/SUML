@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import mlflow
 import mlflow.sklearn
 import numpy as np
+from common import APP_DIR, METADATA_PATH, MODEL_PATH
 from mlflow.models.model import ModelInfo
 from sklearn.datasets import load_iris
 from sklearn.ensemble import RandomForestClassifier
@@ -29,11 +30,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
-
-PROJECT_ROOT = Path(__file__).resolve().parent
-APP_DIR = PROJECT_ROOT / "app"
-MODEL_PATH = APP_DIR / "model.joblib"
-METADATA_PATH = APP_DIR / "model_meta.json"
 
 TRACKING_URI = "http://127.0.0.1:5000"
 EXPERIMENT_NAME = "iris-model-zoo"

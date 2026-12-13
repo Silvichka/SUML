@@ -12,7 +12,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 
 COPY app/ ./app/
-COPY model.joblib .
+COPY common.py ./
 
 EXPOSE 8501
 

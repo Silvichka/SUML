@@ -10,3 +10,5 @@ graphify-out/
 mlflow.db
 mlartifacts/
 .idea/
+app/model.joblib
+app/model_meta.json

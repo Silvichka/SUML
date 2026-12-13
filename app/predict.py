@@ -1,11 +1,8 @@
-from pathlib import Path
-
 import joblib
 import numpy as np
+from common import MODEL_PATH
 
-model_path = Path(__file__).resolve().parent.parent / "model.joblib"
-
-loaded_model = joblib.load(model_path)
+loaded_model = joblib.load(MODEL_PATH)
 
 
 def predict(features: list[float]) -> int:
